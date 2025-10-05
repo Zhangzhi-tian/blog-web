@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}我的博客系统{% endblock %}</title>
+    <!-- 引入Tailwind CSS（无需本地下载，CDN直接加载） -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-blue-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl font-bold mb-4 md:mb-0">
+                <a href=" 'home') }}" class="hover:text-blue-200 transition">
+                    <<i class="fa-solid fa-blog mr-2"></</i>我的博客
+                </a >
+            </h1>
+            <nav>
+                <ul class="flex space-x-4 md:space-x-6">
+                    <li><a href="{{ url_for('home') }}" class="hover:text-blue-200 transition"><<i class="fa-solid fa-home mr-1"></</i>首页</a ></li>
+                    {% if 'user_id' in session %}
+                        <!-- 已登录：显示发布文章和用户信息 -->
+                        <li><a href="{{ url_for('new_post') }}" class="hover:text-blue-200 transition"><<i class="fa-solid fa-pen-to-square mr-1"></</i>发布文章</a ></li>
+                        <li class="relative group">
+                            <a href="#" class="hover:text-blue-200 transition"><<i class="fa-solid fa-user mr-1"></</i>{{ session['username'] }}</a >
+                            <div class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-lg py-1 hidden group-hover:block z-10">
+                                <a href="{{ url_for('logout') }}" class="block px-4 py-2 hover:bg-gray-100 transition">退出登录</a >
+                            </div>
+                        </li>
+                    {% else %}
+                        <!-- 未登录：显示登录和注册 -->
+                        <li><a href="{{ url_for('login') }}" class="hover:text-blue-200 transition"><<i class="fa-solid fa-right-to-bracket mr-1"></</i>登录</a ></li>
+                        <li><a href="{{ url_for('register') }}" class="hover:text-blue-200 transition"><<i class="fa-solid fa-user-plus mr-1"></</i>注册</a ></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 消息提示（如登录成功、发布失败等） -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mx-auto px-4 py-3">
+                {% for category, message in messages %}
+                    <div class="bg-{{ 'green' if category == 'success' else 'red' }}-100 border border-{{ 'green' if category == 'success' else 'red' }}-400 text-{{ 'green' if category == 'success' else 'red' }}-700 px-4 py-3 rounded mb-2" role="alert">
+                        <<i class="fa-solid fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }} mr-2"></</i>{{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- 页面主体内容（由子模板填充） -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; {{ datetime.utcnow().year }} 我的博客系统 | 基于Flask构建</p >
+            <p class="mt-2 text-sm text-gray-400">ISYS3001 A2作业项目</p >
+        </div>
+    </footer>
+
+    <!-- 自动隐藏提示消息的JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const alerts = document.querySelectorAll('[role="alert"]');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => alert.remove(), 500);
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

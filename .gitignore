@@ -1,0 +1,17 @@
+# Python相关忽略
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+env/
+
+# 数据库文件
+blog.db
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
